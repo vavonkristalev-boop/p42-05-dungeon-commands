@@ -3,6 +3,7 @@
 
 public static class Renderer
 {
+
     public const char PlayerSymbol = '@';
 
     // Карта построчно: вместе с игроком, живыми монстрами и предметами на полу.
@@ -87,4 +88,36 @@ public static class Renderer
 
         return text;
     }
+// Список живых монстров.
+// Список живых монстров.
+public static string TextListMonster(Monster[] monsters)
+{
+    string text = "Монстры: ";
+    int count = 0;
+
+    for (int i = 0; i < monsters.Length; i++)
+    {
+        Monster monster = monsters[i];
+
+        if (!monster.IsAlive)
+            continue;
+
+        if (count > 0)
+            text += "; ";
+
+        text += monster.Name +
+                " (" + monster.X + ", " + monster.Y + ")" +
+                " " + monster.Health + " HP";
+
+        count++;
+    }
+
+    if (count == 0)
+        return "Монстров не осталось.";
+
+    return text + ".";
 }
+}
+
+
+
